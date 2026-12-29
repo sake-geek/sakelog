@@ -98,6 +98,22 @@ export function AuthScreen() {
   };
 }
 
+/** ログイン後、承認状況を確認している間に表示する画面(承認済みの人に承認待ち画面が一瞬見えないようにする)。 */
+export function LoadingScreen() {
+  return {
+    render() {
+      return el(`
+        <div class="screen auth-screen">
+          <div class="auth-card">
+            <img src="icons/icon-192.png" alt="" width="72" height="72" style="border-radius:16px;" />
+            <p class="auth-desc">読み込み中…</p>
+          </div>
+        </div>
+      `);
+    },
+  };
+}
+
 /** 利用申請を送った直後、管理者の承認待ちの間に表示する画面。 */
 export function PendingApprovalScreen() {
   return {

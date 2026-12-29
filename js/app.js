@@ -2,7 +2,7 @@ import { onAuthChange, completeRedirectSignIn } from "./auth.js";
 import { store, startListening, stopListening, setOnUpdate } from "./store.js";
 import { initRouter, replaceAll, rerender } from "./router.js";
 import { ensureAccessRequest, subscribeAccessRequest } from "./dataStore.js";
-import { AuthScreen, PendingApprovalScreen, DeniedScreen } from "./views/auth.js";
+import { AuthScreen, PendingApprovalScreen, DeniedScreen, LoadingScreen } from "./views/auth.js";
 import { HomeScreen } from "./views/home.js";
 
 // 管理者(あなた)のGoogleアカウントのメールアドレス。ここに設定した本人はいつでも無条件で使えます。
@@ -42,7 +42,8 @@ onAuthChange(async (user) => {
     return;
   }
 
-  replaceAll(PendingApprovalScreen());
+  // 承認状況が分かるまでは読み込み中の画面にしておき、状態に応じて切り替える。
+  replaceAll(LoadingScreen());
   await ensureAccessRequest(user.uid, user.email, user.displayName);
   unsubAccessRequest = subscribeAccessRequest(user.uid, (status) => {
     if (status === "approved") {
